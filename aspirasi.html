@@ -1,6 +1,6 @@
-<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"><title>Aspirasi | Cyber Ethic</title></head><body>
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"><script>document.documentElement.className="js"</script><script src="script.js" defer></script><title>Aspirasi | Cyber Ethic</title></head><body>
 <nav class="nav" aria-label="Navigasi utama"><a href="index.html">Beranda</a><a href="pengertian.html">Pengertian</a><a href="prinsip.html">Prinsip</a><a href="penerapan.html">Penerapan</a><a href="aspirasi.html" aria-current="page">Aspirasi</a></nav>
-<header class="band"><div class="wrap"><h1>Aspirasi</h1></div></header>
+<header class="band"><div class="wrap"><h1 data-split>Aspirasi</h1></div></header>
 <main>
 <p>Tulis saran, kritik, atau pertanyaanmu tentang materi cyber ethic. Aspirasi disimpan di browser ini dan tidak dikirim ke server.</p>
 <form id="form" class="panel">
@@ -19,6 +19,7 @@ const KEY='aspirasi-cyber-ethic',form=document.getElementById('form'),list=docum
 function load(){try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return[]}}
 function save(a){try{localStorage.setItem(KEY,JSON.stringify(a));return true}catch(e){return false}}
 function esc(s){const d=document.createElement('div');d.textContent=s;return d.innerHTML}
+function fly(){const n=list.querySelector('.entry');if(n)n.classList.add('new');const p=document.createElement('span');p.className='plane';p.textContent='✈️';p.setAttribute('aria-hidden','true');form.appendChild(p);setTimeout(()=>p.remove(),1200)}
 function render(){const a=load();
 if(!a.length){list.innerHTML='<p class="empty">Belum ada aspirasi. Tulis yang pertama di formulir di atas.</p>';return}
 list.innerHTML=a.map((x,i)=>'<article class="entry"><small>'+esc(x.jenis)+' dari '+esc(x.nama)+', '+esc(x.waktu)+'</small><p>'+esc(x.pesan)+'</p><button class="del" data-i="'+i+'">Hapus</button></article>').join('')}
@@ -27,7 +28,7 @@ const d=new FormData(form),pesan=d.get('pesan').trim();
 if(!pesan){statusEl.textContent='Pesan masih kosong. Tulis aspirasimu dulu.';return}
 const a=load();
 a.unshift({nama:d.get('nama').trim()||'Anonim',jenis:d.get('jenis'),pesan:pesan,waktu:new Date().toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})});
-if(save(a)){form.reset();render();statusEl.textContent='Aspirasi tersimpan. Terima kasih sudah berpendapat.'}
+if(save(a)){form.reset();render();fly();statusEl.textContent='Aspirasi tersimpan. Terima kasih sudah berpendapat.'}
 else{statusEl.textContent='Aspirasi gagal disimpan di browser ini. Coba lagi.'}});
 list.addEventListener('click',e=>{const b=e.target.closest('.del');if(!b)return;const a=load();a.splice(+b.dataset.i,1);save(a);render()});
 render();
